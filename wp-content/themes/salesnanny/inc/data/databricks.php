@@ -18,10 +18,10 @@ return [
             'type' => 'numbers',
             'label' => 'Mahathi Databricks proof points',
             'items' => [
-                ['value' => '4→1', 'accent' => '', 'title' => 'Operating units on one platform'],
-                ['value' => '1,200', 'accent' => '+', 'title' => 'Queries tested against legacy'],
-                ['value' => '35', 'accent' => '+', 'title' => 'Sources reconciled on every load'],
-                ['value' => '75', 'accent' => '%', 'title' => 'Lower platform cost (Fortune 500 case)'],
+                ['value' => '40', 'accent' => '+', 'title' => 'Databricks Certified Practitioners'],
+                ['value' => '5M', 'accent' => '+', 'title' => 'Insurance transactions migrated to Delta Lake'],
+                ['value' => '10', 'accent' => '+', 'title' => 'Successful engagements'],
+                ['value' => '5', 'accent' => '+', 'title' => 'Reusable accelerators'],
             ],
         ],
         [
