@@ -92,11 +92,14 @@ foreach (mh_list($sections ?? null) as $sec) :
           <div class="cap-body">
             <h3><?= mh_e($card['title'] ?? null) ?></h3>
             <p class="<?= $leadClass ?>"><?= mh_e($card['lead'] ?? null) ?></p>
+            <?php $points = mh_list($card['points'] ?? null); ?>
+            <?php if ($points) : ?>
             <ul>
-              <?php foreach (mh_list($card['points'] ?? null) as $point) : ?>
+              <?php foreach ($points as $point) : ?>
                 <li><?= mh_e($point) ?></li>
               <?php endforeach; ?>
             </ul>
+            <?php endif; ?>
           </div>
         </article>
       <?php endforeach; ?>

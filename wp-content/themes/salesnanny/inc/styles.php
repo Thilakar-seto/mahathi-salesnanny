@@ -29,6 +29,7 @@ return [
     '/insurance/guidewire' => ['guidewire'],
     '/databricks' => ['databricks'],
     '/v2/databricks' => ['v2-databricks'],
+    '/v3/databricks' => ['v3-databricks'],
     '/v2/guidewire' => ['v2-guidewire'],
     '/v2/workers-compensation' => ['v2-workers-compensation'],
     '/digital-services' => ['digitalservices', 'main-template'],

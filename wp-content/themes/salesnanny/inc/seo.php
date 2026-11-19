@@ -86,9 +86,9 @@ add_filter(
 	}
 );
 
-/** Design previews under /v2/ stay out of search results and the sitemap. */
+/** Design previews under /v2/ and /v3/ stay out of search results and the sitemap. */
 function mh_is_preview_route( string $route ): bool {
-	return 0 === strpos( $route, '/v2/' );
+	return 0 === strpos( $route, '/v2/' ) || 0 === strpos( $route, '/v3/' );
 }
 
 /** True when the current request is one of the Mahathi routes. */

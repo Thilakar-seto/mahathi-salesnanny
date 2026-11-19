@@ -27,8 +27,8 @@ return [
         [
             'type' => 'challenges',
             'cols' => 3,
-            'title' => 'Industry Challenges That Databricks Solves',
-            'intro' => 'Enterprises face critical data infrastructure gaps. Legacy warehouses create operational silos, slow decision-making, and escalate costs. Databricks transforms these challenges into competitive advantage through a unified Lakehouse architecture.',
+            'title' => 'Industry Challenges',
+            'intro' => 'Most enterprise data estates grew one warehouse at a time. The result is siloed data, slow reports and numbers nobody fully trusts, and each of these makes the move to a modern platform harder to plan.',
             'items' => [
                 ['iconKey' => 'database', 'title' => 'Fragmented Data Silos', 'desc' => 'Separate warehouses fed by many source systems, each reporting different numbers. No unified source of truth. Manual data reconciliation wastes time and creates inconsistencies.'],
                 ['iconKey' => 'clock', 'title' => 'Slow Reporting', 'desc' => 'Hundreds of legacy reports take hours to refresh. Teams spend much of their week preparing and checking data by hand.'],
@@ -36,20 +36,6 @@ return [
                 ['iconKey' => 'grid', 'title' => 'Rising Data Costs', 'desc' => 'Each operating unit runs its own warehouse. Platform cost and data duplication grow across units.'],
                 ['iconKey' => 'shield', 'title' => 'Numbers That Do Not Match', 'desc' => 'Rounding, blank fields, dates, converted logic, late corrections and mismatched codes change the answer. Every mismatch becomes a debate, sign-off stalls and go-live dates slip.'],
                 ['iconKey' => 'chip', 'title' => 'Manual Information Requests', 'desc' => 'Hundreds of information requests a year arrive by email. Each one is researched and answered by hand, often over several days.'],
-            ],
-        ],
-        [
-            'type' => 'capabilities',
-            'id' => 'capabilities',
-            'title' => 'Mahathi Core Databricks Capabilities',
-            'plainLead' => true,
-            'cards' => [
-                ['iconKey' => 'database', 'title' => 'Data Migration to the Lakehouse', 'lead' => 'Consolidate separate warehouses on one Lakehouse, built on the Medallion architecture and governed in Unity Catalog. Legacy SQL is converted with AI and every load is reconciled.', 'points' => ['4 operating units moved to one platform', '75% lower platform cost for a Fortune 500 enterprise']],
-                ['iconKey' => 'chart', 'title' => 'Reporting & Analytics on Databricks SQL', 'lead' => 'Curated Gold tables on Delta Lake become one source for reporting. Reports are rebuilt in Power BI on Databricks SQL and validated with business users.', 'points' => ['Report refresh from hours to minutes', '60% less manual effort']],
-                ['iconKey' => 'chip', 'title' => 'AI & Query Intelligence', 'lead' => 'AI converts legacy SQL into Databricks SQL, and a query goes live only when it matches legacy output. AI also reads each email request and matches it to the right query, and an analyst reviews the output before it is sent.', 'points' => ['70% of requests matched automatically', 'Request turnaround from days to same day']],
-                ['iconKey' => 'shield', 'title' => 'Governance & Audit-Ready Proof', 'lead' => 'Unity Catalog provides unified data governance. Every table carries audit-ready proof from three levels of checks: completeness, accuracy and business meaning.', 'points' => ['Governed in Unity Catalog', 'Audit-ready proof for every table']],
-                ['iconKey' => 'link', 'title' => 'Source Integration & Reconciliation', 'lead' => 'Reconcile 35+ source systems on every data load. Record counts, one-to-one ID matching and key-total checks catch missing, extra or changed records the same day, not at go-live.', 'points' => ['35+ sources reconciled on every load', 'Mismatches caught the same day']],
-                ['iconKey' => 'server', 'title' => 'Databricks Readiness Assessment', 'lead' => 'Inventory every source, map dependencies across jobs and reports, and build a risk-ranked, phased roadmap, so migration cost and risk can be sized.', 'points' => ['8 weeks from assessment to approved roadmap', '150+ jobs and reports mapped']],
             ],
         ],
         [
@@ -69,6 +55,20 @@ return [
             ],
         ],
         [
+            'type' => 'capabilities',
+            'id' => 'capabilities',
+            'title' => 'Mahathi Core Databricks Capabilities',
+            'plainLead' => true,
+            'cards' => [
+                ['iconKey' => 'database', 'title' => 'Data Migration to the Lakehouse', 'lead' => 'Consolidate separate warehouses on one Lakehouse, built on the Medallion architecture and governed in Unity Catalog. Legacy SQL is converted with AI and every load is reconciled.'],
+                ['iconKey' => 'chart', 'title' => 'Reporting & Analytics on Databricks SQL', 'lead' => 'Curated Gold tables on Delta Lake become one source for reporting. Reports are rebuilt in Power BI on Databricks SQL and validated with business users.'],
+                ['iconKey' => 'chip', 'title' => 'AI & Query Intelligence', 'lead' => 'AI converts legacy SQL into Databricks SQL, and a query goes live only when it matches legacy output. AI also reads each email request and matches it to the right query, and an analyst reviews the output before it is sent.'],
+                ['iconKey' => 'shield', 'title' => 'Governance & Audit-Ready Proof', 'lead' => 'Unity Catalog provides unified data governance. Every table carries audit-ready proof from three levels of checks: completeness, accuracy and business meaning.'],
+                ['iconKey' => 'link', 'title' => 'Source Integration & Reconciliation', 'lead' => 'Reconcile 35+ source systems on every data load. Record counts, one-to-one ID matching and key-total checks catch missing, extra or changed records the same day, not at go-live.'],
+                ['iconKey' => 'server', 'title' => 'Databricks Readiness Assessment', 'lead' => 'Inventory every source, map dependencies across jobs and reports, and build a risk-ranked, phased roadmap, so migration cost and risk can be sized.'],
+            ],
+        ],
+        [
             'type' => 'solutions',
             'cols' => 4,
             'title' => 'Why Choose Mahathi for Databricks Implementation',
@@ -77,17 +77,6 @@ return [
                 ['title' => 'Multiple Enterprise Engagements', 'body' => 'Delivered on Databricks for a Fortune 500 enterprise, a business division, a public-sector enterprise and a regional segment.'],
                 ['title' => 'Reusable Accelerators', 'body' => 'Data match engine, AI SQL converter, AI root-cause finder and sign-off dashboard, reused on every Databricks migration.'],
                 ['title' => 'Data and Reporting Expertise', 'body' => '40+ practitioners in our Databricks talent pipeline. Legal and enterprise data and reporting expertise.'],
-            ],
-        ],
-        [
-            'type' => 'outcomes',
-            'cols' => 2,
-            'title' => 'Proven Customer Outcomes',
-            'cards' => [
-                ['iconKey' => 'layers', 'title' => 'Four Warehouses, One Lakehouse', 'paras' => ['Fortune 500 enterprise, $10B+ annual revenue. Four operating units each ran a separate warehouse, fed by 35+ source systems and 1,200+ legacy queries, and each reported different numbers. Consolidated on one Lakehouse built on the Medallion architecture and governed in Unity Catalog. Result: 4 operating units on 1 platform and 75% lower platform cost.']],
-                ['iconKey' => 'chart', 'title' => 'Hours to Minutes Report Refresh', 'paras' => ['Business division, $1B+ annual revenue. 5M+ transactions a year fed 400+ SSRS reports that took hours to refresh. Built curated Gold tables on Delta Lake and rebuilt the reports in Power BI on Databricks SQL. Result: refresh in minutes and 60% less manual effort.']],
-                ['iconKey' => 'clock', 'title' => '8 Weeks to an Approved Roadmap', 'paras' => ['Public-sector enterprise, $1B+ annual revenue. An aging platform held 12 TB of data for 500K+ customers. A Databricks readiness assessment mapped 150+ jobs and reports. Result: leadership approved a phased plan in 8 weeks.']],
-                ['iconKey' => 'mail', 'title' => 'Days to Same-Day Turnaround', 'paras' => ['Regional segment, 5 companies, $5B+ revenue. 200+ information requests a year were answered by hand over several days. AI matches each email request to a validated query, and an analyst reviews it. Result: same-day turnaround and 70% of requests matched automatically.']],
             ],
         ],
         [

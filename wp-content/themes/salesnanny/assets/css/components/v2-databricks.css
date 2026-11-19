@@ -1461,6 +1461,20 @@
   margin:0 auto;
 }
 
+:where(app-v2-databricks) .split-head:not(._) .lead-in:not(._) p:not(._),
+:where(app-v2-databricks) .split-head:not(._) .lead-in:not(._) {
+  text-wrap:balance;
+}
+
+/* Wide enough for ~200-char intros to sit on two balanced lines */
+:where(app-v2-databricks) .split-head:not(.solo):not(._) {
+  max-width:1000px;
+}
+
+:where(app-v2-databricks) .split-head:not(.solo):not(._) .lead-in:not(._) {
+  max-width:1000px;
+}
+
 :where(app-v2-databricks) .split-head:not(._) .lead-in:not(._) strong:not(._) {
   font-size:17px;
   margin-bottom:10px;
@@ -1477,7 +1491,6 @@
   text-wrap:balance;
 }
 
-:where(app-v2-databricks) .split-head:not(._) .lead-in:not(._),
 :where(app-v2-databricks) .cap-banner:not(._) .sub:not(._),
 :where(app-v2-databricks) .faq-head:not(._) p:not(._),
 :where(app-v2-databricks) .cap-body:not(._) .lead:not(._),
@@ -1608,12 +1621,6 @@
   width: clamp(104px, 23%, 140px);
   height: auto;
   filter: drop-shadow(0 14px 24px rgba(15,26,42,.38));
-  animation: v2-bfloat 6s ease-in-out infinite;
-}
-
-@keyframes v2-bfloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
 }
 
 @media (max-width: 900px) {
@@ -1621,11 +1628,5 @@
     left: 0;
     top: 0;
     width: clamp(88px, 26%, 116px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :where(app-v2-databricks) .hero-badge:not(._) {
-    animation: none;
   }
 }

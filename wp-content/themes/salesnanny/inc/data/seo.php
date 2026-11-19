@@ -721,6 +721,21 @@ return [
             'v2-databricks'
         ),
     ],
+    '/v3/databricks' => [
+        'title' => 'Enterprise Databricks Implementation Services | Mahathi',
+        'description' => 'Accelerate your data transformation with Mahathi\'s Databricks implementation services. Certified Bronze Partner for migration, AI, and Lakehouse solutions.',
+        'image' => null,
+        'rawTitle' => true,
+        'schemas' => mh_service_schemas(
+            'Databricks Implementation and Migration Services for Insurance',
+            'Databricks Lakehouse implementation, data migration, analytics, AI and managed operations for insurance carriers, TPAs and healthcare payers',
+            '/v3/databricks',
+            'AI Enablement',
+            '/ai-enablement',
+            'Databricks',
+            'v3-databricks'
+        ),
+    ],
     '/v2/guidewire' => [
         'title' => 'Guidewire Services for P&C Insurance Carriers | Mahathi',
         'description' => 'Implement and migrate Guidewire for P&C carriers with certified experts combining Guidewire expertise and deep insurance domain knowledge. Contact us.',
