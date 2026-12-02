@@ -4,7 +4,7 @@
  * Shared chrome (header, footer, contact popup) is added by the theme.
  */
 return [
-    '/' => ['dashboard', 'dashboard-our-solutions', 'solution-grid'],
+    '/' => ['dashboard', 'home-hero', 'dashboard-our-solutions', 'solution-grid'],
     '/healthcare' => ['healthcare', 'health-top-banner', 'solution-grid'],
     '/healthcare/member-patient-administration' => ['member-patient-administration'],
     '/healthcare/core-administration-platforms' => ['core-administration-platforms'],

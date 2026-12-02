@@ -781,8 +781,8 @@ return [
         'schemas' => [],
     ],
     '/databricks' => [
-        'title' => 'Enterprise Databricks Implementation Services | Mahathi',
-        'description' => 'Accelerate your data transformation with Mahathi\'s Databricks implementation services. Certified Bronze Partner for migration, AI, and Lakehouse solutions.',
+        'title' => 'Databricks Implementation & Migration Services | Mahathi',
+        'description' => 'Mahathi enables Data Conversations in your Databricks environment, with the migration, reconciliation and governance that make every answer traceable to trusted enterprise data.',
         'image' => null,
         'rawTitle' => true,
         'schemas' => mh_service_schemas(

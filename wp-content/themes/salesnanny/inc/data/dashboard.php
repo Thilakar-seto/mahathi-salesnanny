@@ -3,6 +3,74 @@
  * Data for the <app-dashboard> component (converted from src/app/dashboard/dashboard.component.ts).
  */
 return [
+    /*
+     * Home hero carousel (replaces the old background video).
+     * Each slide: accent colour, photo (swap 'image' when the final pictures arrive),
+     * copy, chips, CTAs and the animated concept card on the right ('visual').
+     * 'href' => '' hides the secondary button until the topic page exists.
+     */
+    'heroSlides' => [
+        [
+            'key'      => 'overhead',
+            'accent'   => '#94A88C',
+            'accent2'  => '#76A379',
+            'image'    => 'images/Future-of-AI.jpg',
+            'imageAlt' => 'Robotic hand connecting automated software services around an AI core',
+            'tab'      => 'Software Overhead',
+            'eyebrow'  => 'Managed Platform Operations',
+            'title'    => 'Eliminate Software <em>Management Overhead.</em>',
+            'sub'      => 'Upgrades, patches, licences and integrations take the hours your teams should spend on policyholders. Mahathi runs the platform layer end to end, so your people stay on the business.',
+            'chips'    => ['Upgrades &amp; patching handled', 'Integrations monitored', 'One accountable team'],
+            'cta2'     => ['label' => 'How we run it', 'href' => ''],
+        ],
+        [
+            'key'      => 'connected',
+            'accent'   => '#7FB6CC',
+            'accent2'  => '#AECFDD',
+            'image'    => 'images/Ai_Services.jpeg',
+            'imageAlt' => 'Glowing circuit network connecting systems to one intelligent core',
+            'tab'      => 'Connected Insurance',
+            'eyebrow'  => 'InsuranceAI Ecosystem',
+            'title'    => 'Connected Insurance. <em>Built for Agility.</em>',
+            'sub'      => 'One intelligent layer across the whole insurance operation. It reads the mail, works the submission, opens the claim and answers the data question, over the policy and claims systems you already run.',
+            'chips'    => ['Six layers, one ecosystem', 'Your systems stay the record', 'A person approves what matters'],
+            'cta2'     => ['label' => 'Explore InsuranceAI', 'href' => 'https://insuresai.netlify.app/', 'external' => true],
+        ],
+        [
+            'key'      => 'saas',
+            'accent'   => '#D07A8B',
+            'accent2'  => '#B55A6B',
+            'image'    => 'images/unnamed.jpg',
+            'imageAlt' => 'Flowing waves of colourful data released across a dark grid',
+            'tab'      => 'Break Free from SaaS',
+            'eyebrow'  => 'Own Your Platform',
+            'title'    => 'Break Free <em>from SaaS.</em>',
+            'sub'      => 'Stop renting the core of your business. We build and run insurance platforms inside your environment, so you own the code, the data and the roadmap, and per-seat pricing stops setting your limits.',
+            'chips'    => ['Your code, your IP', 'Runs in your cloud', 'No vendor lock-in'],
+            'cta2'     => ['label' => 'See the approach', 'href' => ''],
+        ],
+        [
+            'key'      => 'underwrite',
+            'accent'   => '#E76F3E',
+            'accent2'  => '#F2A176',
+            'image'    => 'images/linkedIN-1920x1080-1.jpg',
+            'imageAlt' => 'Underwriter reviewing risk dashboards and documents on a digital workbench',
+            'tab'      => 'Underwrite Smarter',
+            'eyebrow'  => 'AI-Assisted Underwriting',
+            'title'    => 'Underwrite Smarter. <em>Decide Faster.</em>',
+            'sub'      => 'One underwriting workbench over every policy system. AI reads the submission, pulls the data and flags the risk, and your underwriter makes the call with everything in one view.',
+            'chips'    => ['Submission intake automated', 'Risk signals in one view', 'Underwriter in control'],
+            'cta2'     => ['label' => 'See the workbench', 'href' => ''],
+        ],
+    ],
+    // Service quick links shown in the strip under the hero.
+    'heroQuickLinks' => [
+        ['label' => 'Integrated Mailroom', 'href' => '/integrated-mailroom'],
+        ['label' => 'Workbench Solutions', 'href' => '/workbench-solution'],
+        ['label' => 'Compliance as a Service', 'href' => '/compliance'],
+        ['label' => 'SIU &amp; Investigative Services', 'href' => '/siu-investigative'],
+        ['label' => 'Litigation Support Services', 'href' => '/litigation'],
+    ],
     'currentTabIndex' => 0,
     'dashboardTabs' => [
         [

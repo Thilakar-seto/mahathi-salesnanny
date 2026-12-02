@@ -348,49 +348,92 @@
    * Page modules (each one only acts when its markup is on the page)
    * =================================================================== */
 
-  /* --- Home: hero video + text carousel ------------------------------- */
+  /* --- Home: hero carousel (4 rolling topics) ------------------------
+   * Autoplay is driven by the active tab's progress-bar animation: when it
+   * ends, the next slide shows. Hover/focus pauses it; the pause button stops it. */
   MH.modules.push(function homeHero() {
-    var banner = document.getElementById('page-block-banner-carousel');
-    if (!banner) return;
+    var root = document.getElementById('mh-home-hero');
+    if (!root) return;
+    var slides = MH.qa('[data-hh-slide]', root);
+    var tabs = MH.qa('[data-hh-tab]', root);
+    var toggle = root.querySelector('[data-hh-toggle]');
+    if (slides.length < 2) return;
+    var current = 0;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stopped = reduced;
+    if (reduced) root.classList.add('is-static', 'is-stopped');
 
-    var video = banner.querySelector('video.bg-video');
-    if (video) {
-      video.muted = true;
-      video.playbackRate = 0.5;
-      var p = video.play();
-      if (p && p.catch) p.catch(function () { /* autoplay blocked: poster stays visible */ });
+    function show(i, focusTab) {
+      i = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        var on = k === i;
+        s.classList.toggle('is-active', on);
+        if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        if ('inert' in s) s.inert = !on;
+      });
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.classList.toggle('is-active', on);
+        t.classList.toggle('is-done', k < i);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        // restart the progress animation on the newly active tab
+        var bar = t.querySelector('.hh-tab-bar span');
+        if (on && bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      });
+      if (focusTab && tabs[i]) tabs[i].focus();
+      current = i;
+    }
+    slides.forEach(function (s, k) { if (k && 'inert' in s) s.inert = true; });
+
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { show(k); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1, true); }
+        if (e.key === 'Home') { e.preventDefault(); show(0, true); }
+        if (e.key === 'End') { e.preventDefault(); show(slides.length - 1, true); }
+      });
+      var bar = t.querySelector('.hh-tab-bar span');
+      if (bar) bar.addEventListener('animationend', function () {
+        if (!stopped && t.classList.contains('is-active')) show(current + 1);
+      });
+    });
+
+    var prev = root.querySelector('[data-hh-prev]');
+    var next = root.querySelector('[data-hh-next]');
+    if (prev) prev.addEventListener('click', function () { show(current - 1); });
+    if (next) next.addEventListener('click', function () { show(current + 1); });
+
+    function setStopped(v) {
+      stopped = v;
+      root.classList.toggle('is-stopped', v);
+      root.classList.toggle('is-static', v);
+      if (toggle) toggle.setAttribute('aria-label', v ? 'Play the carousel' : 'Pause the carousel');
+      if (!v) show(current);
+    }
+    if (toggle) {
+      toggle.setAttribute('aria-label', stopped ? 'Play the carousel' : 'Pause the carousel');
+      toggle.addEventListener('click', function () { setStopped(!stopped); });
     }
 
-    setTimeout(function () {
-      if ($ && $.fn && $.fn.slick) {
-        var slider = $('.banner-carousel-item-inner');
-        if (!slider.hasClass('slick-initialized')) {
-          slider.slick({
-            prevArrow: $('[solution-arrow-left]'),
-            nextArrow: $('[solution-arrow-right]'),
-            cssEase: 'linear',
-            speed: 500,
-            autoplay: true,
-            autoplaySpeed: 3700,
-            infinite: true,
-            slidesToShow: 1,
-            variableWidth: false,
-            adaptiveHeight: false,
-            fade: true,
-            pauseOnHover: false,
-            pauseOnFocus: false
-          });
-          // each headline stays on screen for a different time
-          slider.on('beforeChange', function (event, slick, current, next) {
-            var d = { 0: 3800, 1: 7900, 2: 3250 }[next] || 0;
-            slider.slick('slickSetOption', 'autoplaySpeed', d);
-          });
-        }
-      }
-      banner.style.display = 'block';
-      banner.style.visibility = 'visible';
-      banner.style.opacity = '1';
-    }, 250);
+    // pause while the visitor is reading or using the hero
+    var pause = function () { root.classList.add('is-paused'); };
+    var resume = function () { if (!root.contains(document.activeElement)) root.classList.remove('is-paused'); };
+    root.addEventListener('mouseenter', pause);
+    root.addEventListener('mouseleave', function () { root.classList.remove('is-paused'); });
+    root.addEventListener('focusin', pause);
+    root.addEventListener('focusout', function () { setTimeout(resume, 0); });
+
+    // swipe on touch screens
+    var x0 = null, y0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+      x0 = y0 = null;
+    }, { passive: true });
   });
 
   /* --- Home: impact cards auto-scroll on small screens ----------------- */
@@ -424,7 +467,7 @@
 
   /* --- Home: ?tab=N deep link scrolls to the solutions --------------- */
   MH.modules.push(function homeTabLink() {
-    if (!document.getElementById('page-block-banner-carousel')) return;
+    if (!document.getElementById('mh-home-hero')) return;
     if (!/[?&]tab=/.test(window.location.search)) return;
     setTimeout(function () {
       var t = document.getElementById('dashboard-tabs');

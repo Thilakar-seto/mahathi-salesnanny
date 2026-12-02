@@ -9,56 +9,8 @@ $currentTabIndex = mh_query_tab( count( $dashboardTabs ) );
 ?>
 <div class="row no-gutters">
   <div class="col-12 py-0">
-    <div><section class="page-block-section banner-carousel position-relative tall-banner" id="page-block-banner-carousel">
-        <div class="banner-carousel-container w-100">
-          <div class="banner-carousel-item position-relative"><video class="bg-video banner-video" muted loop playsinline poster="<?= mh_asset_url('images/video_thumnail.jpg') ?>"><source src="<?= mh_asset_url('videos/bg_video.mp4') ?>" type="video/mp4"></video><div class="container-fluid h-100">
-              <div class="row h-100">
-                <div class="col-12   py-0 h-100">
-                  <div class="banner-carousel-item-inner d-flex align-items-center h-100 text-slider px-2">
-                    <div class="slide active">
-                      <div class="banner-carousel-item-inner-title text-white">
-                        <h4><strong><span class="font-weight-light banner_h4"> BUILT FOR WORKERS' COMP </span></strong></h4>
-                      </div>
-                      <div class="banner-carousel-item-inner-content text-white mt-3">
-                        <h1 class="banner_h1"> Forging the Future With Deep Business and Technology Expertise.</h1>
-                      </div>
-                    </div>
-                    <div class="slide">
-                      <div class="banner-carousel-item-inner-title text-white">
-                        <h4><strong><span class="font-weight-light banner_h4"> REINVENTING P&amp;C SOLUTIONS </span></strong></h4>
-                      </div>
-                      <div class="banner-carousel-item-inner-content text-white mt-3">
-                        <h1 class="banner_h1"> DESIGNING FOR IMPACT. ENGINEERING FOR SCALE.</h1>
-                      </div>
-                    </div>
-                    <div class="slide">
-                      <div class="banner-carousel-item-inner-title text-white">
-                        <h4><strong><span class="font-weight-light banner_h4"> INSURANCE​ EXPERTISE WITH A PURPOSE </span></strong></h4>
-                      </div>
-                      <div class="banner-carousel-item-inner-content text-white mt-3">
-                        <h1 class="banner_h1"> Delivering Meaningful, Measurable Outcomes.</h1>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="slick-slider__category-menu-container">
-                <ul class="slick-slider__category-menu-container__list px-5">
-                  <li class="slick-slider__category-menu-container__category-menu-item__video-item mt-1 menu-item-hover" data-related-slide-index="0"><svg width="38" height="38" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M22 40C31.9411 40 40 31.9411 40 22C40 12.0589 31.9411 4 22 4C12.0589 4 4 12.0589 4 22C4 31.9411 12.0589 40 22 40ZM22 44C34.1503 44 44 34.1503 44 22C44 9.84974 34.1503 0 22 0C9.84974 0 0 9.84974 0 22C0 34.1503 9.84974 44 22 44Z" fill=" #B55A6B"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M14 19C12.9 19 12 19.9 12 21C12 22.1 12.9 23 14 23H25.17L20.58 27.59C19.8 28.37 19.8 29.63 20.58 30.41C21.37 31.2 22.63 31.2 23.41 30.41L31.41 22.41C32.2 21.63 32.2 20.37 31.41 19.59L23.41 11.59C22.63 10.8 21.37 10.8 20.58 11.59C19.8 12.37 19.8 13.63 20.58 14.41L25.17 19H14Z" fill=" #B55A6B"></path></svg></li>
-                  <li data-href="<?= esc_url(mh_url('/integrated-mailroom')) ?>" class="slick-slider__category-menu-container__category-menu-item__text-item menu-item-hover" data-related-slide-index="4">INTEGRATED <br> MAILROOM ​ </li>
-                  <li class="slick-slider__category-menu-container__category-menu-item__menu_seperator menu-separator"> ∣</li>
-                  <li data-href="<?= esc_url(mh_url('/workbench-solution')) ?>" class="slick-slider__category-menu-container__category-menu-item__text-item menu-item-hover" data-related-slide-index="5">WORKBENCH <br> SOLUTIONS </li>
-                  <li class="slick-slider__category-menu-container__category-menu-item__menu_seperator menu-separator"> ∣</li>
-                  <li data-href="<?= esc_url(mh_url('/compliance')) ?>" class="slick-slider__category-menu-container__category-menu-item__text-item menu-item-hover" data-related-slide-index="5">COMPLIANCE​ <br> AS A SERVICE ​</li>
-                  <li class="slick-slider__category-menu-container__category-menu-item__menu_seperator menu-separator"> ∣</li>
-                  <li data-href="<?= esc_url(mh_url('/siu-investigative')) ?>" class="slick-slider__category-menu-container__category-menu-item__text-item menu-item-hover" data-related-slide-index="5">SIU &amp; INVESTIGATIVE<br>SERVICES​</li>
-                  <li class="slick-slider__category-menu-container__category-menu-item__menu_seperator menu-separator"> ∣</li>
-                  <li data-href="<?= esc_url(mh_url('/litigation')) ?>" class="slick-slider__category-menu-container__category-menu-item__text-item menu-item-hover" data-related-slide-index="1">LITIGATION SUPPORT <br> SERVICES </li>
-                </ul>
-              </div>
-            </div></div>
-        </div>
-      </section><section class="page-block-section position-relative font-dark dashboard-white-section" id="page-block-ec-panel">
+    <div><?php mh_component('home-hero', ['slides' => $heroSlides ?? [], 'quickLinks' => $heroQuickLinks ?? []]); ?>
+      <section class="page-block-section position-relative font-dark dashboard-white-section" id="page-block-ec-panel">
         <div class="container flex-column">
           <div class="row flex-grow-1 justify-content-center">
             <div class="col-12 position-relative sec-1">
