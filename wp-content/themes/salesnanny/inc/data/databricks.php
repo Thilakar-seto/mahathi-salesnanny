@@ -14,6 +14,12 @@ return [
             ],
         ],
         [
+            'question' => 'What should leaders ask before they migrate to Databricks?',
+            'answerParas' => [
+                'Ask what each stage delivers and whether it can be checked before the next one starts. The migration runs in four stages: assess and plan to a modernization roadmap, migrate and build a Lakehouse foundation, validate and operate on trusted data, then analyze and innovate with governed self-service.',
+            ],
+        ],
+        [
             'question' => 'How long does a Databricks implementation take?',
             'answerParas' => [
                 'Timelines depend on scope. A Databricks readiness assessment took 8 weeks from assessment to an approved, phased roadmap, mapping 150+ jobs and reports.',
